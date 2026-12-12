@@ -1,51 +1,40 @@
 # LifeTracker
 
-A lightweight personal life-management app for tasks, goals, money, workouts, studies, and channel growth. It is a static web app with an installable PWA experience and an optional mini widget.
+LifeTracker is a static personal life-management app for tasks, goals, money, workouts, studies, and channel growth. It includes a PWA app shell and an optional mini widget.
 
-## Project files
+## Source and deployment
 
-The app is served directly from the repository root. There is no package manager or build command.
+The complete uploaded project is preserved in `LifeTracker_App_v4.zip` at the repository root. The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` extracts the app to the Pages artifact and publishes it through **GitHub Pages** on pushes to `main`.
 
-- `index.html` — main app
-- `config.js` — Supabase client configuration and optional YouTube Data API key
-- `supabase.js` — Supabase client library bundle
-- `sw.js` — offline app-shell cache
-- `manifest.webmanifest` — PWA metadata
-- `widget.html` / `widget.webmanifest` — mini widget
-- PNG files — app and widget icons
+There is no npm/package build step.
 
-## Publish with GitHub Pages
+## Enable GitHub Pages once
 
-1. Open this repository on GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
-5. After GitHub Pages finishes publishing, the site URL should be:
-   `https://tirthpatel3118-del.github.io/LifeTracker-App/`
-
-The app uses relative paths, so it can run from the GitHub Pages project subpath.
+1. Open this repository → **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. The workflow runs on the next push to `main`; it can also be started manually from the **Actions** tab.
+4. The expected site URL is `https://tirthpatel3118-del.github.io/LifeTracker-App/`.
 
 ## Configuration and security
 
 ### Supabase
 
-The checked-in `config.js` contains the project's Supabase URL and a **publishable** client key. Publishable keys are designed for browser clients; they are not a substitute for database security. Make sure Row Level Security (RLS) is enabled and policies restrict every table, view, and storage bucket to the correct authenticated user. Never put a Supabase `service_role` or secret key in this repository or in browser code.
+The app's `config.js` contains the configured Supabase project URL and a **publishable** browser key. Publishable keys are intended for browser clients, but database access must be protected by Row Level Security (RLS) and properly scoped policies. Never place a Supabase `service_role` or secret key in browser code or this repository.
+
+The supplied ZIP does not include a database schema export or migrations. Confirm that the required tables and RLS policies exist before using the app with real personal data.
 
 ### YouTube Data API
 
-The YouTube API key is intentionally blank in the public repository so an unrestricted key is not exposed. To enable the YouTube channel-statistics feature:
+The YouTube API key has been cleared from the public source bundle. The YouTube channel-statistics feature remains disabled until a key is configured.
 
-1. Create an API key in Google Cloud and enable **YouTube Data API v3** for the project.
+To enable it:
+1. Create an API key in Google Cloud and enable **YouTube Data API v3**.
 2. Restrict the key to **YouTube Data API v3**.
 3. Add an HTTP referrer restriction for `https://tirthpatel3118-del.github.io/*` (and any custom domain you later use).
-4. Put the restricted key in `config.js` as the value of `YOUTUBE_API_KEY`.
+4. Add the restricted key as `YOUTUBE_API_KEY` in `LifeTracker_App_v4/config.js`, then rebuild/re-upload the source ZIP and push it.
 
-A browser API key is visible to visitors even after it is added to the app. Referrer and API restrictions are therefore important.
+A browser API key is visible to visitors; API and referrer restrictions are important.
 
 ## Local testing
 
-Serve the repository root over HTTP (for example, with VS Code Live Server). Service workers and PWA installation require HTTPS or localhost. Opening `index.html` directly as a file may prevent those features from working.
-
-## Notes
-
-The app reads and writes application data through the configured Supabase project. This repository does not include a database schema export or migrations; verify that the database tables and RLS policies expected by the app already exist before using it with real personal data.
+Extract `LifeTracker_App_v4.zip` and serve the `LifeTracker_App_v4` directory over HTTP (for example, with VS Code Live Server). Service workers and PWA installation require HTTPS or localhost. Opening `index.html` directly as a file may prevent those features from working.
